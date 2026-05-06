@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>访问计数器</title>
+  <style>
+    body{font-family:Arial,sans-serif;text-align:center;padding-top:100px;background:#f5f5f5}
+    h1{font-size:42px}
+    #count{font-size:72px;font-weight:bold}
+  </style>
+</head>
+<body>
+  <h1>网站访问次数</h1>
+  <div id="count">加载中...</div>
+
+  <script>
+    fetch('https://api.countapi.xyz/hit/linxi/mycountersite')
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('count').innerText = data.value;
+      })
+      .catch(()=>{
+        document.getElementById('count').innerText='加载失败';
+      });
+  </script>
+</body>
+</html>
